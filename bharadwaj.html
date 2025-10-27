@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BHARADWAJ JEWELS - Where Purity Meets Elegance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-accent: #c09f6b; /* Richer, deeper gold */
+            --dark-text: #222222; /* Slightly darker for more contrast */
+            --light-bg: #f9f6f2; /* Warm ivory background */
+            --white-bg: #ffffff;
+            --secondary-text: #666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--light-bg);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Header Styles - Now starts transparent */
+        header {
+            background: transparent;
+            padding: 1.5rem 0;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+        }
+
+        /* Scrolled state for header */
+        header.scrolled {
+            background: var(--white-bg);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--gold-accent);
+        }
+        
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section - Minimalist Design */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('https://images.unsplash.com/photo-1599643478517-a313f52db5bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1769&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--dark-text);
+        }
+        
+        .hero-content {
+            animation: fadeIn 2s ease;
+        }
+
+        .hero-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-tagline {
+            font-style: italic;
+            color: #555;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+        
+        .scroll-down-indicator {
+            position: absolute;
+            bottom: 30px;
+            font-size: 1.5rem;
+            color: var(--dark-text);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: var(--white-bg);
+        }
+        
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about h2::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+        
+        .about p {
+            font-size: 1.4rem;
+            max-width: 1000px;
+            margin: 0 auto 4rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .guarantee {
+            font-style: italic;
+            font-size: 1.3rem;
+            padding: 1.8rem;
+            border-left: 3px solid var(--gold-accent);
+            background: var(--light-bg);
+            margin: -1rem auto 4rem;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 320px;
+            padding: 2.5rem 2rem;
+            background: #faf7f2;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-accent), #e6d3b3);
+        }
+        
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--gold-accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark-text);
+        }
+        
+        .feature p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        /* Products Showcase */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--light-bg);
+        }
+        
+        .products h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-text);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .products h2::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+        
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .category-btn {
+            background: transparent;
+            border: 1px solid var(--gold-accent);
+            color: var(--dark-text);
+            padding: 0.8rem 1.8rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            border-radius: 2px;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: var(--gold-accent);
+            color: var(--white-bg);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: var(--white-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 280px;
+            background-color: #f5f5f5;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.8rem;
+            text-align: center;
+        }
+        
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+        
+        .product-info p {
+            color: var(--secondary-text);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--gold-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+        
+        /* Certification Section */
+        .certification {
+            padding: 6rem 2rem;
+            background: var(--white-bg);
+            text-align: center;
+        }
+
+        .cta-button {
+            background: var(--gold-accent);
+            color: #fff;
+            padding: 1.2rem 2.8rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(192, 159, 107, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #a98956;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(192, 159, 107, 0.4);
+        }
+        
+        .certification h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .certification h2::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--gold-accent);
+        }
+        
+        .cert-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cert-content p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: #444;
+        }
+        
+        .cert-badge {
+            width: 150px;
+            height: 150px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .cert-badge i {
+            font-size: 4rem;
+            color: var(--gold-accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: #222222;
+            color: #f8f8f8;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--gold-accent);
+        }
+        
+        .footer-tagline {
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            color: #ccc;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .footer-links a {
+            color: #f8f8f8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold-accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .social-icons a {
+            color: #f8f8f8;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--gold-accent);
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            width: 100%;
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-logo { font-size: 3rem; }
+            .hero-tagline { font-size: 1.2rem; }
+            nav ul { gap: 1.2rem; }
+            .about h2, .products h2, .certification h2 { font-size: 2.5rem; }
+            .features { flex-direction: column; }
+            .feature { min-width: 100%; }
+            .product-categories { flex-wrap: wrap; }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem 0;
+            }
+            nav ul {
+                display: none; /* Recommended to implement a hamburger menu for mobile */
+            }
+            .hero-logo { font-size: 2.2rem; }
+            .hero-tagline { font-size: 1rem; }
+            .about h2, .products h2, .certification h2 { font-size: 2.2rem; }
+            .about p, .cert-content p { font-size: 1.2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#certification">Certification</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">BHARADWAJ JEWELS</div>
+            <p class="hero-tagline">Where Purity Meets Elegance</p>
+        </div>
+        <div class="scroll-down-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Why Our Pearls?</h2>
+        <p>Elevate your everyday with our 100% original and certified pearls, giving you the confidence that every piece you wear is authentic and valuable. We believe jewelry should be more than just an accessory—it should tell a story of elegance, purity, and timeless beauty.</p>
+        
+        <div class="guarantee">
+            "With each order, you receive a certified guarantee of purity—because your trust matters as much as your style."
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-gem"></i>
+                <h3>Elegance That Speaks Softly</h3>
+                <p>Pearls carry a natural radiance and charm that enhances your presence with grace. Their gentle luster makes them suitable for every moment.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-certificate"></i>
+                <h3>Timeless and Versatile</h3>
+                <p>A pearl necklace or bracelet never goes out of style. Designed to complement both modern and traditional looks with effortless sophistication.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-star"></i>
+                <h3>Symbol of Purity</h3>
+                <p>Formed by nature itself, pearls represent authenticity, wisdom, and inner beauty. An expression of confidence and individuality.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="collections">
+        <h2>Our Collections</h2>
+        
+        <div class="product-categories">
+            <button class="category-btn active">Bracelets</button>
+            <button class="category-btn">Necklaces</button>
+            <button class="category-btn">Earrings</button>
+            <button class="category-btn">Rings</button>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');"></div>
+                <div class="product-info">
+                    <h3>Classic Pearl Bracelet</h3>
+                    <p>Elegant and timeless, perfect for any occasion</p>
+                    <div class="product-price">
+                        <span class="original-price">₹799</span>
+                        <span>₹499</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');"></div>
+                <div class="product-info">
+                    <h3>Multi-Strand Pearl Bracelet</h3>
+                    <p>Luxurious layered pearls for a statement look</p>
+                    <div class="product-price">
+                        <span class="original-price">₹899</span>
+                        <span>₹499</span>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80');"></div>
+                <div class="product-info">
+                    <h3>Pearl & Crystal Bracelet</h3>
+                    <p>Combining pearls with sparkling crystals for extra brilliance</p>
+                    <div class="product-price">
+                        <span class="original-price">₹999</span>
+                        <span>₹499</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certification" id="certification">
+        <h2>Certified Purity Guarantee</h2>
+        <div class="cert-content">
+            <div class="cert-badge">
+                <i class="fas fa-award"></i>
+            </div>
+            <p>Each piece of jewelry from Bharadwaj Jewels comes with a certification of authenticity. We guarantee the purity and quality of our pearls, ensuring that you receive only the finest products. Our commitment to excellence means you can shop with confidence, knowing that your jewelry is both beautiful and genuine.</p>
+            <button class="cta-button">Learn More</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">BHARADWAJ JEWELS</div>
+            <div class="footer-tagline">Where Purity Meets Elegance. With each order, you receive a certified guarantee of purity.</div>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#collections">Collections</a>
+                <a href="#about">About Us</a>
+                <a href="#certification">Certification</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 BHARADWAJ JEWELS. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- DYNAMIC HEADER SCRIPT ---
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- CATEGORY BUTTONS SCRIPT ---
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // --- SMOOTH SCROLLING FOR NAV LINKS ---
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#') && href.length > 1) {
+                        e.preventDefault();
+                        const targetElement = document.querySelector(href);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

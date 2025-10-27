@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Us | Bharadwaj Jewels</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. General Styles & Variables (FROM HOMEPAGE) --- */
+        :root {
+            --primary-color: #2b2a2a; /* Using the dark color from this page's theme */
+            --text-color: #333;
+            --border-color: #e0e0e0;
+            --background-color: #ffffff;
+            --secondary-bg-color: #f9f9f9;
+            --light-bg: #faf7f2;
+            --white: #fff;
+            --shadow: 0px 3px 10px rgba(0,0,0,0.05);
+            --gold-accent: #b8975b; /* Added from homepage for consistency */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; /* Updated font */
+            font-weight: 400;
+            color: var(--text-color);
+            background-color: var(--light-bg); /* Using this page's light background */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* --- 2. REPLACED HEADER STYLES (FROM HOMEPAGE) --- */
+        .main-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            background-color: var(--background-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .main-header .container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .logo {
+            justify-self: start;
+        }
+
+        .logo img {
+            max-height: 70px;
+            width: auto;
+            display: block;
+        }
+        
+        .main-nav {
+            justify-self: center;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px; 
+        }
+
+        .main-nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 5px;
+            position: relative;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            justify-self: end;
+        }
+        
+        /* --- Existing Page Styles --- */
+        .hero {
+            padding: 140px 1.5rem 40px; /* Increased top padding for fixed header */
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .line {
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0 auto 30px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 40px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .contact-info, .order-inquiry {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info h2, .order-inquiry h2 {
+            margin-top: 0;
+            color: var(--text-color);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p, .order-inquiry p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .contact-methods { margin: 25px 0; }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover { background-color: rgba(184, 146, 88, 0.1); }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--white);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 { margin: 0 0 5px 0; font-size: 1.1rem; }
+        .contact-details p { margin: 0; color: #555; font-size: 0.95rem; }
+
+        .social-links { display: flex; gap: 12px; margin-top: 25px; flex-wrap: wrap; }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(184, 146, 88, 0.4);
+        }
+
+        .order-steps { margin: 20px 0; }
+        .order-step { display: flex; margin-bottom: 18px; align-items: flex-start; }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .step-content h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
+        .step-content p { margin: 0; color: #555; font-size: 0.95rem; line-height: 1.5; }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 20px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif; /* Updated font */
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover { background: var(--primary-color); color: var(--white); }
+
+        .btn-whatsapp {
+            background: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-whatsapp:hover { background: #25D366; border-color: #25D366; }
+
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 25px 1.5rem;
+            margin-top: 40px;
+        }
+
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-social { display: flex; justify-content: center; gap: 15px; margin: 18px 0; }
+        .footer-social a { color: var(--white); font-size: 1.3rem; transition: color 0.3s ease; }
+        .footer-social a:hover { color: var(--primary-color); }
+        
+        /* --- Responsive Styles --- */
+        @media (max-width: 1200px) {
+            .main-nav { display: none; }
+            .mobile-menu-toggle { display: block; }
+            .logo img { max-height: 40px; }
+            .main-header .container { display: flex; justify-content: space-between; }
+
+            /* Added for mobile menu functionality */
+            .main-nav.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            .main-nav ul {
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+                gap: 0;
+            }
+            .main-nav li {
+                text-align: center;
+                padding: 10px 0;
+                width: 100%;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                padding: 0 20px 50px;
+            }
+            .hero { padding: 160px 20px 50px; } /* Adjust padding for larger header */
+            h1 { font-size: 2.5rem; }
+            .contact-info, .order-inquiry { padding: 40px; }
+            .contact-info h2, .order-inquiry h2 { font-size: 1.5rem; }
+            .btn { width: auto; padding: 12px 25px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container">
+            <a href="new_homepage.html" class="logo">
+                <img src="logo4.png" alt="Bharadwaj Jewels Logo">
+            </a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="new_homepage.html#our-collection">Collections</a></li>
+                    <li><a href="#">Certificate</a></li>
+                    <li><a href="contact.html">Order us</a></li>
+                </ul>
+            </nav>
+            
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Order Us</h1>
+        <div class="line"></div>
+    </section>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p>We're here to help you find the perfect piece of jewelry. Whether you're looking for custom designs or our existing collections, our team is ready to assist with all your jewelry needs.</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email Us</h3>
+                        <p>info@bharadwajjewels.com</p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Call Us</h3>
+                        <p>+91 7842808800</p>
+                    </div>
+                </div>
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Follow Us</h3>
+                        <p>@bharadwaj_jewels</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Connect With Us</h3>
+            <div class="social-links">
+                <a href="https://wa.me/917842808800" class="social-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://instagram.com/bharadwaj_jewels" class="social-link" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="mailto:info@bharadwajjewels.com" class="social-link">
+                    <i class="far fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="order-inquiry">
+            <h2>How to Place Your Order</h2>
+            <p>We make ordering your perfect jewelry piece simple and convenient. Follow these steps to place your order:</p>
+            
+            <div class="order-steps">
+                <div class="order-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Browse Our Collection</h3>
+                        <p>Explore our stunning jewelry collections to find pieces that match your style.</p>
+                    </div>
+                </div>
+                <div class="order-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Contact Us</h3>
+                        <p>Reach out via WhatsApp, phone, or Instagram DM with details of the items you're interested in.</p>
+                    </div>
+                </div>
+                <div class="order-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Confirm & Pay</h3>
+                        <p>Confirm your order details and complete payment through our secure methods.</p>
+                    </div>
+                </div>
+                <div class="order-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Delivery</h3>
+                        <p>Receive your beautiful jewelry with our careful packaging and prompt delivery.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/917842808800?text=Hi,%20I'm%20interested%20in%20your%20jewelry%20collection" class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Bharadwaj Jewels. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="https://wa.me/917842808800" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/bharadwaj_jewels" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:info@bharadwajjewels.com"><i class="far fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

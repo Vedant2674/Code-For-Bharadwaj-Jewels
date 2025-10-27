@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharadwaj Jewels - Homepage</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- 1. General Styles & Variables --- */
+        :root {
+            --primary-color: #8a0e22;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+            --background-color: #ffffff;
+            --secondary-bg-color: #f9f9f9;
+            --gold-accent: #b8975b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. Top Announcement Bar --- */
+        .top-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .top-bar-content {
+            flex-grow: 1;
+        }
+
+        .top-bar-social {
+            position: absolute;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .top-bar-social a {
+            color: #fff;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .top-bar-social a:hover {
+            color: var(--border-color);
+        }
+
+        /* --- 3. Main Header & Navigation --- */
+        .main-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        /* MODIFIED: Changed to a grid layout for perfect centering */
+        .main-header .container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr; /* Left column, auto-sized middle, Right column */
+            align-items: center;
+        }
+
+        .logo {
+            justify-self: start; /* Aligns logo to the left column */
+        }
+
+        /* MODIFIED: Increased logo size */
+        .logo img {
+            max-height: 70px; /* <--- INCREASE OR DECREASE THIS VALUE FOR LOGO SIZE */
+            width: auto;
+            display: block;
+        }
+        
+        .main-nav {
+            justify-self: center; /* Aligns nav to the center column */
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px; 
+        }
+
+        .main-nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 10px 5px;
+            position: relative;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--text-color);
+            transition: width 0.3s ease;
+        }
+        
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            justify-self: end; /* Aligns hamburger icon to the right column */
+        }
+        
+        /* --- 4. Hero Slideshow --- */
+        .hero-slideshow {
+            position: relative;
+            width: 100%;
+            height: 60vh;
+            max-height: 550px;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .slide-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dot.active {
+            background-color: #fff;
+        }
+        
+        /* --- 5. Features Section --- */
+        .features-section {
+            padding: 50px 20px;
+            background-color: var(--background-color);
+        }
+        
+        .features-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .feature-item {
+            flex: 1;
+            padding: 0 20px;
+        }
+        
+        .feature-item:not(:last-child) {
+            border-right: 1px solid var(--border-color);
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .feature-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* --- 6. Collection Section --- */
+        .collection-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .collection-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .collection-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: #000;
+        }
+
+        .collection-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .collection-item {
+            flex-basis: 300px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .collection-item:hover {
+            transform: translateY(-8px);
+        }
+        
+        .collection-image {
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .collection-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .collection-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* --- 7. Certification Section --- */
+        .certification-section {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: var(--secondary-bg-color);
+        }
+        
+        .certification-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .certification-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-accent);
+        }
+        
+        .cert-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .cert-badge i {
+            font-size: 3rem;
+            color: var(--gold-accent);
+        }
+        
+        .certification-section p {
+            font-family: 'Montserrat', sans-serif;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* --- 8. Floating WhatsApp Icon --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        /* --- 9. Responsive Design --- */
+        @media (max-width: 1200px) {
+            .main-nav {
+                display: none; 
+            }
+            .mobile-menu-toggle {
+                display: block; 
+            }
+            .logo img {
+                max-height: 40px; 
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar-social {
+                display: none; 
+            }
+            .top-bar-content {
+                text-align: center;
+            }
+            .hero-slideshow {
+                height: 45vh;
+            }
+            
+            .features-grid {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .feature-item:not(:last-child) {
+                border-right: none; 
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 40px;
+                width: 100%;
+            }
+
+            .collection-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .certification-section h2, .collection-section h2 {
+                font-size: 1.8rem;
+            }
+            .certification-section p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo img {
+                max-height: 35px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-content">
+            Free Shipping above INR 2000.
+        </div>
+        <div class="top-bar-social">
+            <a href="https://instagram.com/bharadwaj_jewels" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/917842808800" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:info@bharadwajjewels.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="new_homepage.html" class="logo">
+                <img src="logo4.png" alt="Bharadwaj Jewels Logo">
+            </a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#our-collection">Collections</a></li>
+                    <li><a href="#">Certificate</a></li>
+                    <li><a href="contact.html">Order us</a></li>
+                </ul>
+            </nav>
+            
+             <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-slideshow">
+            <div class="slide active" style="background-image: url('offer/1.png');"></div>
+            <div class="slide" style="background-image: url('offer/2.png');"></div>
+            
+            <div class="slide-dots">
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-gem"></i>
+                    <p>Handcrafted by the<br>Best Artisans</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-cogs"></i>
+                    <p>Customization<br>On Demand</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-right-left"></i>
+                    <p>14 Days Express<br>Returns</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="collection-section" id="our-collection">
+            <div class="container">
+                <h2>Our Collection</h2>
+                <div class="collection-grid">
+                    <div class="collection-item">
+                        <a href="bracelets.html">
+                            <div class="collection-image">
+                                <img src="https://placehold.co/400x500/f9f9f9/333?text=Bracelets" alt="Bracelet Collection">
+                            </div>
+                            <h3>Bracelet Collection</h3>
+                        </a>
+                    </div>
+                    <div class="collection-item">
+                         <a href="Necklaces.html">
+                            <div class="collection-image">
+                                <img src="https://placehold.co/400x500/f9f9f9/333?text=Pearls" alt="Pearl Jewellery Collection">
+                            </div>
+                            <h3>Pearl Jewellery</h3>
+                        </a>
+                    </div>
+                    <div class="collection-item">
+                        <a href="#">
+                            <div class="collection-image">
+                                <img src="https://placehold.co/400x500/f9f9f9/333?text=Diamonds" alt="Diamond Jewellery Collection">
+                            </div>
+                            <h3>Diamond Jewellery</h3>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="certification-section">
+            <div class="container">
+                <h2>Certified Purity Guarantee</h2>
+                <div class="cert-badge">
+                    <i class="fas fa-award"></i>
+                </div>
+                <p>
+                    Every piece from Bharadwaj Jewels is accompanied by a certificate of authenticity, guaranteeing the finest quality pearls. Shop with confidence, knowing your jewelry is both exquisite and genuine.
+                </p>
+            </div>
+        </section>
+
+    </main>
+    
+    <a href="https://wa.me/917842808800" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const dotsContainer = document.querySelector('.slide-dots');
+            let currentSlide = 0;
+            let slideInterval;
+
+            if (slides.length > 1) {
+                slides.forEach((slide, index) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('dot');
+                    if (index === 0) {
+                        dot.classList.add('active');
+                    }
+                    dot.addEventListener('click', () => {
+                        showSlide(index);
+                        resetInterval();
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+
+                const dots = document.querySelectorAll('.dot');
+
+                function showSlide(index) {
+                    slides.forEach((slide, i) => {
+                        slide.classList.remove('active');
+                        if (i === index) {
+                            slide.classList.add('active');
+                        }
+                    });
+                    dots.forEach((dot, i) => {
+                        dot.classList.remove('active');
+                        if (i === index) {
+                            dot.classList.add('active');
+                        }
+                    });
+                    currentSlide = index;
+                }
+
+                function nextSlide() {
+                    const newIndex = (currentSlide + 1) % slides.length;
+                    showSlide(newIndex);
+                }
+                
+                function startInterval() {
+                   slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+                }
+                
+                function resetInterval() {
+                    clearInterval(slideInterval);
+                    startInterval();
+                }
+
+                startInterval();
+            }
+        });
+    </script>
+</body>
+</html>

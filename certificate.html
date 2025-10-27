@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate & Quality Assurance | Bharadwaj Jewels</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Variables --- */
+        :root {
+            --text-color: #333;
+            --border-color: #e0e0e0;
+            --background-color: #ffffff;
+            --secondary-bg-color: #f9f9f9;
+            --gold-accent: #333;
+            --text-light: #555;
+            --gold-light: #d4af37;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--secondary-bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* --- HEADER STYLES --- */
+        header {
+            background: transparent;
+            padding: 1.5rem 2rem;
+            width: 100%;
+            z-index: 1000;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            transition: background 0.4s ease-in-out, box-shadow 0.4s ease-in-out, backdrop-filter 0.4s ease-in-out;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            justify-self: start;
+        }
+
+        .logo img {
+            max-height: 50px;
+            width: auto;
+            display: block;
+        }
+        
+        nav {
+            justify-self: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        nav a:hover {
+            color: #000000;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* --- SUB NAVIGATION STYLES --- */
+        .sub-navigation {
+            text-align: center;
+            margin: 120px 0 20px;
+            padding: 0 20px;
+        }
+
+        .sub-navigation ul {
+            display: inline-flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            background: var(--background-color);
+            border-radius: 8px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.05);
+            padding: 15px 30px;
+        }
+
+        .sub-navigation a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .sub-navigation a:hover {
+            color: #000000;
+        }
+
+        .sub-navigation a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: width 0.3s ease;
+        }
+
+        .sub-navigation a:hover::after {
+            width: 100%;
+        }
+
+        .separator {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 20px 80px;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        
+        /* --- CONTENT SECTIONS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-accent);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .benefit-card {
+            background: var(--background-color);
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--gold-light);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Certificate Section */
+        .certificate-section {
+            background: var(--background-color);
+            border-radius: 10px;
+            padding: 60px 40px;
+            margin-bottom: 80px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .certificate-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .certificate-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .certificate-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .certificate-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .certificate-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .certificate-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .process-step {
+            background: var(--background-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--gold-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .process-step h3 {
+            margin: 20px 0 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .process-step p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 10px;
+            margin-bottom: 80px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: white;
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold-light);
+        }
+
+        .footer-column p, .footer-column a {
+            color: #ccc;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            nav ul {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sub-navigation {
+                margin: 130px 0 20px;
+            }
+            .sub-navigation ul {
+                gap: 1rem;
+                padding: 12px 20px;
+            }
+            .sub-navigation a {
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .certificate-content {
+                flex-direction: column;
+            }
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-column {
+                text-align: center;
+            }
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sub-navigation ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .separator {
+                display: none;
+            }
+            .hero {
+                padding: 100px 20px 60px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .benefit-card {
+                padding: 30px 20px;
+            }
+            .certificate-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="new_homepage.html" class="logo">
+            <img src="logo4.png" alt="Bharadwaj Jewels Logo">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="new_homepage.html#our-collection">Collections</a></li>
+                <li><a href="certificate.html">Certificate</a></li>        
+                <li><a href="contact.html">Order Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="sub-navigation">
+        <ul>
+            <li><a href="bracelets.html">Bracelets</a></li>
+            <li class="separator">|</li>
+            <li><a href="necklaces.html">Necklaces</a></li>
+            <li class="separator">|</li>
+            <li><a href="diamond-jewels.html">Diamond Jewels</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <h1>Certificate of Authenticity & Quality Assurance</h1>
+        <p>Every piece of jewelry from Bharadwaj Jewels comes with a certified guarantee of purity and quality, ensuring your complete peace of mind.</p>
+    </section>
+
+    <div class="container">
+        <section class="benefits-section">
+            <h2 class="section-title">Why Choose Bharadwaj Jewels</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💎</div>
+                    <h3>Certified Purity</h3>
+                    <p>Each gemstone and metal is rigorously tested and certified for authenticity, with documentation provided with every purchase.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔬</div>
+                    <h3>Expert Craftsmanship</h3>
+                    <p>Our jewelry is crafted by skilled artisans with decades of experience, ensuring exceptional quality and attention to detail.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌱</div>
+                    <h3>Ethically Sourced</h3>
+                    <p>We are committed to ethical sourcing practices, ensuring our materials are conflict-free and environmentally responsible.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="certificate-section">
+            <h2 class="section-title">Our Certificate of Purity</h2>
+            <div class="certificate-content">
+                <div class="certificate-text">
+                    <h3>Authenticity Guaranteed</h3>
+                    <p>At Bharadwaj Jewels, we understand that trust is the foundation of every jewelry purchase. That's why we provide a detailed Certificate of Purity with every order, validating the authenticity and quality of your precious jewelry.</p>
+                    <p>Our certificates include comprehensive information about your jewelry's materials, gemstone specifications, carat weight, and origin details. This documentation ensures transparency and gives you confidence in your investment.</p>
+                    <p>The certificate serves as both a proof of authenticity and a valuable record for insurance purposes, making it easier to verify your jewelry's value and characteristics whenever needed.</p>
+                </div>
+                <div class="certificate-image">
+                    <img src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Certificate of Purity">
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <h2 class="section-title">Our Quality Assurance Process</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Material Selection</h3>
+                    <p>We source only the finest gemstones and precious metals from trusted suppliers with verifiable origins.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Expert Crafting</h3>
+                    <p>Our master artisans transform raw materials into exquisite jewelry pieces with precision and care.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Quality Inspection</h3>
+                    <p>Each piece undergoes rigorous quality checks to ensure it meets our exacting standards.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Certification</h3>
+                    <p>We provide a detailed certificate of purity and authenticity with every jewelry piece.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Own a Certified Piece of Excellence?</h2>
+            <p>Browse our collections and discover jewelry backed by our guarantee of quality and authenticity.</p>
+            <a href="new_homepage.html#our-collection" class="btn">Explore Collections</a>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Bharadwaj Jewels</h3>
+                <p>Creating exquisite jewelry with certified purity and exceptional craftsmanship since 1985.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="new_homepage.html">Home</a>
+                <a href="bracelets.html">Bracelets</a>
+                <a href="necklaces.html">Necklaces</a>
+                <a href="diamond-jewels.html">Diamond Jewels</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Email: info@bharadwajjewels.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>Address: Jewelers Street, Mumbai, India</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Bharadwaj Jewels. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
